@@ -60,7 +60,11 @@
     function get_lang_href(lang) {
         var href = '#';
 
-        if(url_structure == 'sub_directory') {
+        if (url_structure === 'static') {
+            var alternate = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+            if (alternate)
+                return alternate.getAttribute('href') + location.search + location.hash;
+        } else if(url_structure == 'sub_directory') {
             var gt_request_uri = (document.currentScript.getAttribute('data-gt-orig-url') || (location.pathname.startsWith('/'+current_lang+'/') && '/'+location.pathname.split('/').slice(2).join('/') || location.pathname)) + location.search + location.hash;
             href = (lang == default_language) && location.protocol+'//'+location.hostname+gt_request_uri || location.protocol+'//'+location.hostname+'/'+lang+gt_request_uri;
         } else if(url_structure == 'sub_domain') {
